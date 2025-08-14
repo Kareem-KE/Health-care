@@ -1,0 +1,620 @@
+html {
+  scroll-behavior: smooth;
+}
+body {
+  margin: 0;
+  font-family: 'Changa', sans-serif;
+  background: #fff;
+  overflow-x: hidden;
+  position: relative;
+}
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  background-color: white;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  flex-direction: row;
+}
+header nav {
+  display: flex;
+  justify-content: center;
+  flex: 1;
+}
+header nav a {
+  margin: 0 1rem;
+  color: #000;
+  text-decoration: none;
+  font-weight: bold;
+  position: relative;
+}
+header nav a.active,
+header nav a:hover {
+  color: #6b6260;
+}
+header nav a.active::after,
+header nav a:hover::after {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  right: 0;
+  left: 0;
+  height: 3px;
+  background: #f18c7e;
+  border-radius: 2px;
+}
+header img {
+  width: 65px;
+  height: 65px;
+  object-fit: contain;
+  order: -1;
+}
+.hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 2.7rem;
+  background-color: #fdfdfd;
+  position: relative;
+  z-index: 1;
+}
+.hero-text {
+  max-width: 50%;
+  position: relative;
+  z-index: 2;
+}
+.hero-text h1 {
+  font-size: 2.6rem;
+  line-height: 1.5;
+}
+.hero-text p {
+  font-size: 1.1.5rem;
+  margin-top: 1rem;
+}
+.highlight-orange {
+  color: #f18c7e;
+}
+.highlight-blue {
+  color: #66bfbf;
+}
+.hero-buttons {
+  margin-top: 2rem;
+}
+.hero-buttons button,
+.hero-buttons a {
+  padding: 1.2rem 1.8rem;
+  margin-left: 1rem;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 1.1rem;
+  transition: all 0.2s ease-in-out;
+}
+.btn-orange:active {
+  transform: translateY(-5px);
+  background-color: #e07a64;
+}
+.btn-white:active {
+  transform: translateY(-5px);
+  background-color: #6d6262;
+}
+.btn-orange {
+  background-color: #f18c7e;
+  color: white;
+}
+.btn-white {
+  background-color: white;
+  border: 10px solid black;
+  padding: 10px 20px;
+  font-size: 1em;
+  font-weight: bold;
+  cursor: pointer;
+  border-radius: 5px;
+}
+.hero-img {
+  width: 490px;
+  height: 340px;
+  border-radius: 20px;
+  overflow: hidden;
+  position: relative;
+  z-index: 2;
+}
+.hero-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  transition: opacity 1s ease-in-out;
+}
+.hero-img img.active {
+  opacity: 1;
+}
+.floating-squares {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  z-index: 0;
+}
+.floating-squares span {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  opacity: 0.6;
+}
+@keyframes floatSquareLeft {
+  0% { transform: translateX(-100vw) rotate(0deg); opacity: 0; }
+  50% { opacity: 0.8; }
+  100% { transform: translateX(100vw) rotate(360deg); opacity: 0; }
+}
+@keyframes floatSquareRight {
+  0% { transform: translateX(100vw) rotate(0deg); opacity: 0; }
+  50% { opacity: 0.8; }
+  100% { transform: translateX(-100vw) rotate(360deg); opacity: 0; }
+}
+.stats-box {
+  display: flex;
+  align-items: flex-end;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+.stats-info {
+  display: flex;
+  flex-direction: column;
+}
+.stats-info span:first-child {
+  font-weight: bold;
+  font-size: 1.4rem;
+}
+.stats-circles {
+  display: flex;
+  gap: 0;
+  direction: ltr;
+}
+.stats-circles .year {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  color: white;
+  margin-right: -12px;
+  border: 2px solid white;
+}
+.stats-circles .y2020 { background-color: #f18c7e; }
+.stats-circles .y2022 { background-color: #66bfbf; }
+.stats-circles .y2025 { background-color: #191c3c; }
+.counter-section {
+  background-color: #ffffff;
+  text-align: center;
+  padding: 50px 0;
+  margin-top: -60px;
+  position: relative;
+  border-top: 10px solid #000000;
+}
+.counter-line {
+  height: 3px;
+  background-color: #000000;
+  width: 100%;
+  margin-bottom: 30px;
+}
+.counter-container {
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  gap: 30px;
+}
+.counter-box {
+  flex: 1 1 200px;
+  font-size: 1.8rem;
+  color: #2c3e50;
+}
+.counter-box span {
+  font-weight: bold;
+  display: block;
+  font-size: 2.2rem;
+  margin-bottom: 10px;
+  transition: all 0.3s ease-in-out;
+}
+/* ملف CSS لتنسيق قسم "عن شباب بتساعد شباب" */
+
+/* General Styles */
+.about-youth {
+  background-color: #e6f7f7;
+  padding: 60px 20px;
+  font-family: 'Cairo', sans-serif;
+  direction: rtl;
+}
+
+.about-container {
+  display: flex;
+  flex-direction: row-reverse;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1200px;
+  margin: 0 auto;
+  gap: 30px;
+}
+
+.about-content {
+  flex: 1 1 500px;
+  background: #fff;
+  padding: 30px;
+  border-radius: 16px;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.05);
+}
+
+.section-title {
+  font-size: 34px;
+  font-weight: bold;
+  color: #070707;
+  margin-bottom: 10px;
+  text-align: center;
+  position: relative;
+  display: inline-block;
+}
+
+.section-title {
+  position: relative;
+  display: inline-block; /* لكي يتمركز الخط بالنسبة للكلمة فقط */
+  text-align: center;
+}
+
+.section-title::after {
+  content: "";
+  display: block;
+  height: 4px;
+  margin: 8px auto 0 auto; /* auto تجعل الخط في منتصف الكلمة */
+  width: 70%; /* يمكنك التحكم هنا في عرض الخط */
+  background: linear-gradient(to right, #0B0B61, #fa7268, #7c7c7c);
+  border-radius: 2px;
+}
+
+/* للتخصيص بسهولة يمكنك استخدام متغيرات CSS:
+:root {
+  --section-line-width: 70%;
+  --section-line-color: linear-gradient(to right, #0B0B61, #fa7268, #0B0B61);
+}
+
+.section-title::after {
+  width: var(--section-line-width);
+  background: var(--section-line-color);
+}
+*/
+
+.about-description {
+  font-size: 20px;
+  line-height: 2;
+  margin-bottom: 30px;
+  color: #333;
+  text-align: center;
+}
+
+.about-card {
+  background: #f9f9f9;
+  padding: 20px;
+  border-radius: 12px;
+  border-right: 4px solid #aeadb4;  
+  margin-bottom: 20px;
+  position: relative;
+}
+
+.card-title {
+  font-weight: bold;
+  font-size: 22px;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #000000;
+  position: relative;
+}
+
+.card-title {
+  position: relative;
+  display: inline-block; /* مهم لضبط مكان الخط */
+}
+
+.card-title::after {
+  content: "";
+  display: block;
+  width: 40px; /* يمكن تعديله حسب الحاجة */
+  height: 2px;
+  background-color: #191f2c;
+  margin-top: 5px;
+  border-radius: 1px;
+  position: absolute;
+  bottom: -6px;
+  right: 0;
+  transform: translateX(0%); /* يضمن أنه يبدأ من الحرف الأخير على اليمين */
+}
+
+.about-image {
+  flex: 1 1 500px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.about-image img {
+  width: 100%;
+  height: auto;
+  border-radius: 20px;
+  object-fit: cover;
+  max-width: 600px;
+}
+
+.sdg-icons {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 16px;
+  justify-content: center;
+  align-items: center;
+  margin-top: 20px;
+}
+
+.sdg-icons img {
+  width: 50px;
+  height: 50px;
+}
+
+.sdg-title {
+  text-align: center;
+  font-size: 20px;
+  font-weight: bold;
+  color: #0B0B61;
+  margin-top: 30px;
+}
+.sdg-icons img {
+  position: absolute; /* نخلي الصور فوق بعض */
+  opacity: 0;
+  transition: opacity 0.5s ease-in-out;
+  width: 100px; /* أو حسب حجم الصورة */
+  height: 100px;
+}
+
+.sdg-icons img.active {
+  opacity: 1;
+  z-index: 10;
+}
+.sdg-icons {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem; /* مسافة بين الأيقونات */
+  flex-wrap: wrap; /* يلف تلقائياً عند تصغير الشاشة */
+  position: relative;
+  padding: 1rem 0;
+}
+
+.sdg-icons img {
+  width: 60px; /* يمكن تعديل الحجم حسب الحاجة */
+  height: 60px;
+  object-fit: contain;
+  transition: transform 0.3s ease-in-out;
+  opacity: 1 !important;
+  position: static !important;
+  clip-path: none !important;
+}
+
+.sdg-icons img:hover {
+  transform: scale(1.1);
+}
+/* العنوان الرئيسي */
+.about-heading {
+  text-align: center;
+  position: relative;
+  font-weight: bold;
+  font-size: 2rem;
+  color: #000;
+}
+
+.about-heading::after {
+  content: "";
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 3px;
+  background: linear-gradient(to right, var(--coral), var(--teal));
+  border-radius: 2px;
+}
+
+/* العناوين الفرعية */
+.sub-heading {
+  position: relative;
+  font-weight: 600;
+  margin-bottom: 1.2rem;
+}
+
+.sub-heading::after {
+  content: "";
+  position: absolute;
+  bottom: -6px;
+  left: 0;
+  width: 80%; /* أو 90% حسب الرغبة */
+  height: 2px;
+  background-color: var(--teal-dark);
+  border-radius: 1px;
+}
+
+/* جملة "نعمل على تحقيق..." */
+.sdg-goal-text {
+  text-align: center;
+  font-size: 1.2rem;
+  font-weight: 500;
+  margin-top: 2rem;
+}
+/* تحكم في العنوان الرئيسي */
+.main-title {
+  color: var(--main-title-color, #000);
+  text-align: center;
+  font-size: 1.6rem;
+  position: relative;
+  margin-bottom: 1.5rem;
+}
+
+.main-title::after {
+  content: "";
+  position: absolute;
+  height: 3px;
+  width: var(--main-title-line-width, 40%);
+  background: var(--main-title-line-color, linear-gradient(90deg, #f08c7e, #ffa197));
+  left: var(--main-title-line-position, 30%);
+  bottom: -10px;
+}
+
+/* تحكم في العناوين الفرعية */
+.sub-title {
+  color: var(--sub-title-color, #374151);
+  font-size: 1.25rem;
+  margin-top: 2rem;
+  margin-bottom: 0.75rem;
+  position: relative;
+  display: inline-block;
+}
+
+.sub-title::after {
+  content: "";
+  position: absolute;
+  height: 2px;
+  width: var(--sub-title-line-width, 80%);
+  background-color: var(--sub-title-line-color, #87baba);
+  left: 0;
+  bottom: -6px;
+}
+
+/* وسط الصفحة */
+.center-text {
+  text-align: center;
+  margin-top: 2rem;
+  font-weight: bold;
+  color: var(--center-text-color, #0a0730);
+  font-size: 1.1rem;
+}
+.about-video-section {
+  width: 100%;
+  padding: 0;
+  margin: 50px 0;
+  border-radius: 30px;
+  background-color: #d6d2d2;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.about-video-section video {
+  width: 85%; /* تحكم في العرض */
+  height: 560px; /* تحكم في الارتفاع */
+  border-radius: 30px; /* جعل الحواف أكثر دائرية */
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.about-video-section video:hover {
+  transform: scale(1.02);
+}
+/* تنسيق قسم الفعاليات */
+/* تنسيق قسم الفعاليات */
+.about-youth {
+  position: relative;
+  overflow: hidden;
+  background-color: #f5f5f5; /* أو اللون الحالي */
+}
+
+.bg-circle {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(0, 136, 255, 0.15);
+  animation: floatCircle 10s ease-in-out infinite;
+}
+
+@keyframes floatCircle {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-20px) scale(1.2);
+  }
+}
+
+.events-section {
+  padding: 50px 20px;
+  background-color: #f0f0f0;
+  text-align: center;
+}
+
+.events-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.event-card {
+  background-color: #ffffff;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease;
+}
+
+.event-card:hover {
+  transform: translateY(-5px);
+}
+
+.event-image {
+  width: 100%;
+  height: 300px; /* يمكنك تعديل هذا الرقم حسب ما يناسبك */
+  object-fit: cover; /* لتقليل التشويه وتعبئة الإطار */
+  border-top-left-radius: 16px;
+  border-top-right-radius: 16px;
+}
+
+.event-title {
+  font-size: 20px;
+  font-weight: bold;
+  margin: 15px 10px 5px;
+  color: #333;
+}
+
+.event-description {
+  font-size: 16px;
+  font-weight: normal;
+  color: #555;
+  margin: 0 10px 15px;
+  line-height: 1.6;
+}
+
+.more-events-button {
+  margin-top: 30px;
+  padding: 10px 20px;
+  font-size: 16px;
+  font-weight: bold;
+  border: none;
+  border-radius: 8px;
+  background-color: #007bff;
+  color: white;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.more-events-button:hover {
+  background-color: #0056b3;
+}
